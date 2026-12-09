@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surplus Search</title>
+    <meta
+      name="description"
+      content="Search government surplus auctions from several sites in one place."
+    />
+    <meta name="theme-color" content="#0b0907" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fffaf0" media="(prefers-color-scheme: light)" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f5b921'/%3E%3Cpath d='M9 22h14M12 22v-3h8v3M10.5 13.5l6-6 4 4-6 6zM18.5 9.5l5.5-2.5-2.5 5.5' fill='none' stroke='%231c1503' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
+    />
+    <script type="module" crossorigin src="./assets/index-tITdbvp2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CVK-4NB2.css">
+  </head>
+  <body>
+    <section id="swipe-page" aria-label="Swipe through auctions">
+      <div id="swipe-deck">
+        <div class="swipe-message">Loading listings…</div>
+      </div>
+      <header class="swipe-header">
+        <h1>Surplus Search</h1>
+        <nav aria-label="Pages">
+          <a href="#shop">Shop</a>
+          <a class="liked-link" href="#liked">Saved Auctions (0)</a>
+        </nav>
+        <div class="swipe-filters-row">
+          <button
+            id="swipe-filters"
+            class="swipe-filters"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="swipe-filter-panel"
+          >
+            Filters
+          </button>
+          <span id="swipe-count" class="swipe-count" hidden></span>
+        </div>
+      </header>
+      <div class="swipe-buttons">
+        <button id="swipe-undo" class="round-button" type="button" aria-label="Undo" disabled>
+          ↺
+        </button>
+        <button
+          id="swipe-skip"
+          class="round-button large"
+          type="button"
+          aria-label="Skip"
+          aria-keyshortcuts="ArrowLeft"
+          disabled
+        >
+          ✕
+        </button>
+        <button
+          id="swipe-like"
+          class="round-button large"
+          type="button"
+          aria-label="Like"
+          aria-keyshortcuts="ArrowRight"
+          disabled
+        >
+          ✓
+        </button>
+      </div>
+      <p id="swipe-hint" class="swipe-hint" hidden></p>
+      <p id="swipe-announcement" class="visually-hidden" role="status"></p>
+    </section>
+
+    <div id="store-page" hidden>
+      <header class="store-header">
+        <h1 class="store-title"><a class="store-brand" href="#">Surplus Search</a></h1>
+        <form id="search-form" role="search">
+          <label class="visually-hidden" for="search-input">What are you looking for?</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search, like laptop under 100"
+            autocomplete="off"
+            list="search-suggestions"
+            aria-keyshortcuts="/"
+            disabled
+          />
+          <datalist id="search-suggestions"></datalist>
+          <kbd class="search-hint" aria-hidden="true">/</kbd>
+        </form>
+        <nav aria-label="Pages">
+          <a id="store-shop-link" href="#shop" hidden>Shop</a>
+          <a href="#">Swipe</a>
+          <a class="liked-link" href="#liked">Saved Auctions (0)</a>
+        </nav>
+      </header>
+      <main>
+        <div id="browse-controls" class="browse-controls" hidden>
+          <button
+            id="filter-toggle"
+            class="swipe-filters filter-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="filter-menus"
+          >
+            Filters
+          </button>
+          <nav id="category-chips" class="chip-row" aria-label="Categories"></nav>
+        </div>
+        <div id="filter-row" class="filter-row" hidden>
+          <div id="filter-menus" class="filter-menus">
+            <div class="filter">
+              <label for="max-bid">Max bid</label>
+              <select id="max-bid">
+                <option value="">Any price</option>
+              </select>
+            </div>
+            <div class="filter">
+              <label for="pickup-state">Pickup in</label>
+              <select id="pickup-state">
+                <option value="">Any state</option>
+              </select>
+            </div>
+            <div class="filter">
+              <label for="ends-within">Ends within</label>
+              <select id="ends-within">
+                <option value="">Any time</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p id="stale-notice" class="stale-notice" role="status" hidden></p>
+        <h2 id="store-heading">Recommended</h2>
+        <div id="stats-banner" class="stats-banner" hidden></div>
+        <section
+          id="saved-searches"
+          class="saved-searches"
+          aria-labelledby="saved-searches-heading"
+          hidden
+        >
+          <h3 id="saved-searches-heading" class="saved-searches-heading">Your saved searches</h3>
+          <ul id="saved-search-list" class="saved-search-list"></ul>
+        </section>
+        <p id="status" role="status">Loading listings…</p>
+        <p id="search-tips" class="search-tips" hidden></p>
+        <button id="save-search" class="save-search" type="button" aria-pressed="false" hidden>
+          ☆ Save this search
+        </button>
+        <div id="sort-control" hidden>
+          <label for="sort-order">Sort by</label>
+          <select id="sort-order">
+            <option value="recent">Recently saved</option>
+            <option value="picked">Picked for you</option>
+            <option value="ending-soonest">Ending soonest</option>
+            <option value="lowest-price">Lowest price</option>
+            <option value="fewest-bids">Fewest bids</option>
+            <option value="pickup">Pickup town</option>
+          </select>
+          <button id="share-saved" class="share-button" type="button" hidden>Share list</button>
+          <button
+            id="remind-all"
+            class="share-button"
+            type="button"
+            title="Save one calendar file with an alert before each saved auction ends"
+            hidden
+          >
+            📅 Remind me for all
+          </button>
+        </div>
+        <div id="shelves"></div>
+        <h3 id="all-heading" class="shelf-heading" hidden>All open auctions</h3>
+        <ul id="results" aria-busy="true">
+          <li class="listing skeleton" aria-hidden="true"></li>
+          <li class="listing skeleton" aria-hidden="true"></li>
+          <li class="listing skeleton" aria-hidden="true"></li>
+          <li class="listing skeleton" aria-hidden="true"></li>
+          <li class="listing skeleton" aria-hidden="true"></li>
+          <li class="listing skeleton" aria-hidden="true"></li>
+          <li class="listing skeleton" aria-hidden="true"></li>
+          <li class="listing skeleton" aria-hidden="true"></li>
+        </ul>
+        <details id="ended-saved" class="ended-saved" hidden>
+          <summary id="ended-saved-summary"></summary>
+          <p class="ended-saved-note">
+            The last bid this app saw before each auction closed. The final price may have been
+            higher.
+          </p>
+          <ul id="ended-saved-list" class="ended-saved-list"></ul>
+        </details>
+      </main>
+      <footer id="store-footer" class="store-footer" aria-labelledby="store-footer-heading" hidden>
+        <h2 id="store-footer-heading">About Surplus Search</h2>
+        <p id="source-note"></p>
+        <p>
+          Bidding, payment, and pickup all happen on each auction’s own site. Your saved auctions,
+          searches, and filters stay in this browser only, so back them up before clearing it or
+          moving to another device.
+        </p>
+        <div class="backup-row">
+          <button id="backup-saves" class="share-button" type="button">Back up my saves</button>
+          <button id="restore-saves" class="share-button" type="button">Restore from backup</button>
+          <input id="restore-file" type="file" accept=".json,application/json" hidden />
+        </div>
+        <p id="backup-status" class="backup-status" role="status"></p>
+        <section id="missed-searches" class="missed-searches" hidden>
+          <h3>Searches that found nothing</h3>
+          <p>
+            Kept in this browser only, to show what the app is missing. Tap one to try it again.
+          </p>
+          <div id="missed-search-list" class="missed-search-list"></div>
+          <button id="clear-missed-searches" class="share-button" type="button">Clear list</button>
+        </section>
+        <section id="load-problems" class="missed-searches" hidden>
+          <h3>Things that didn’t load</h3>
+          <p>
+            Kept in this browser only, to show what breaks: the listings file or an auction’s photo.
+          </p>
+          <ul id="load-problem-list" class="load-problem-list"></ul>
+          <button id="clear-load-problems" class="share-button" type="button">Clear list</button>
+        </section>
+      </footer>
+      <button id="back-to-top" class="back-to-top" type="button" hidden>↑ Top</button>
+    </div>
+    <dialog id="quick-view" class="quick-view" aria-labelledby="quick-view-title"></dialog>
+    <dialog id="swipe-filter-panel" class="filter-panel" aria-labelledby="filter-panel-title">
+      <form method="dialog" class="filter-panel-form">
+        <h2 id="filter-panel-title">Filters</h2>
+        <p class="filter-panel-hint">Shop uses the same max bid, pickup, and end time.</p>
+        <label for="swipe-category">Show</label>
+        <select id="swipe-category">
+          <option value="">All categories</option>
+        </select>
+        <label for="swipe-max-bid">Max bid</label>
+        <select id="swipe-max-bid">
+          <option value="">Any price</option>
+        </select>
+        <label for="swipe-pickup-state">Pickup in</label>
+        <select id="swipe-pickup-state">
+          <option value="">Any state</option>
+        </select>
+        <label for="swipe-ends-within">Ends within</label>
+        <select id="swipe-ends-within">
+          <option value="">Any time</option>
+        </select>
+        <div class="filter-panel-buttons">
+          <button id="filter-panel-clear" type="button">Clear</button>
+          <button id="filter-panel-apply" class="action-button" type="submit" value="apply">
+            Show auctions
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
